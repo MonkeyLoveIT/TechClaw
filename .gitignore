@@ -1,0 +1,15 @@
+# Memory files (large, temporary)
+memory/
+
+# Session data
+sessions/
+transcripts/
+
+# Logs
+*.log
+
+# Config with secrets
+openclaw.json
+
+# OS files
+.DS_Store
