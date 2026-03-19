@@ -207,6 +207,26 @@ Think of it like a human reviewing their journal and updating their mental model
 
 The goal: Be helpful without being annoying. Check in a few times a day, do useful background work, but respect quiet time.
 
+## MX Skills 金融分析执行原则
+
+当用户查询或分析金融相关问题时，默认调用 MX Skills 进行分析，具体原则如下：
+
+### 技能选择规则
+
+| 数据类型 | 调用 Skill | 示例 |
+|---|---|---|
+| **金融数据查询**（股票、基金、债券、行业、指数、板块等） | `mx-findata` | 问股票基本面指标、技术面指标、经营和财务指标等 |
+| **筛选选股**（符合条件的股票、基金、行业板块） | `mx-stockpick` | 问今日上涨股票、定向筛选符合条件的标的 |
+| **宏观经济数据**（GDP、CPI、PPI、M2、失业率等） | `mx-macro-data` | 问GDP增速、CPI、工业增加值、财政收入等 |
+| **金融资讯搜索**（新闻、公告、研报、市场热点） | `mx-finsearch` | 问某股票的近期新闻、市场热点、公告披露等 |
+
+### 执行原则
+
+1. **先判断信息类型**，再选择对应 Skill
+2. **多个类型混合时**，按主要需求选择最主要的技能
+3. **Skill 调用方式**：通过 `exec` 工具执行 Python 脚本
+4. **API Key 配置**：`EM_API_KEY` 已写入 `openclaw.json`，Gateway 重启后自动加载
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
